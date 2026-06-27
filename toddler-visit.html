@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Grande Aventure de Mia à Londres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky: #4FB6E8;
+    --sky-deep: #2E9BD6;
+    --sun: #FFD24C;
+    --sun-deep: #F5B400;
+    --grass: #5BAA5C;
+    --grass-deep: #3F8A41;
+    --poppy: #E85D4E;
+    --paper: #FFF8EC;
+    --paper-card: #FFFFFF;
+    --ink: #2B2B3A;
+    --ink-soft: #5A5A6E;
+    --lilac: #B79CE0;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .display{
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  /* ===== Background sky scene ===== */
+  .sky-band{
+    position: relative;
+    background: linear-gradient(180deg, var(--sky) 0%, var(--sky) 55%, #BFE6F7 100%);
+    padding: 56px 20px 90px;
+    overflow: hidden;
+  }
+
+  .cloud{
+    position: absolute;
+    background: #fff;
+    border-radius: 100px;
+    opacity: 0.9;
+  }
+  .cloud::before, .cloud::after{
+    content:"";
+    position:absolute;
+    background:#fff;
+    border-radius:100px;
+  }
+  .c1{ width:120px; height:46px; top:30px; left:6%; }
+  .c1::before{ width:60px; height:60px; top:-28px; left:14px; }
+  .c1::after{ width:46px; height:46px; top:-20px; left:64px; }
+  .c2{ width:90px; height:36px; top:70px; right:8%; opacity:0.75;}
+  .c2::before{ width:46px; height:46px; top:-22px; left:10px; }
+  .c2::after{ width:36px; height:36px; top:-16px; left:48px; }
+  .c3{ width:70px; height:30px; top:10px; right:28%; opacity:0.6; }
+  .c3::before{ width:36px; height:36px; top:-16px; left:8px; }
+
+  .sun{
+    position:absolute;
+    top:-40px; left:50%;
+    transform: translateX(-50%);
+    width:140px; height:140px;
+    background: radial-gradient(circle at 40% 35%, var(--sun) 0%, var(--sun-deep) 75%);
+    border-radius:50%;
+    box-shadow: 0 0 0 10px rgba(255,210,76,0.25);
+  }
+
+  .title-wrap{
+    position: relative;
+    text-align:center;
+    margin-top: 60px;
+    z-index: 2;
+  }
+
+  .eyebrow-badge{
+    display:inline-block;
+    background: var(--poppy);
+    color:#fff;
+    font-family:'Baloo 2', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    padding: 6px 18px;
+    border-radius: 999px;
+    transform: rotate(-3deg);
+    box-shadow: 0 4px 0 rgba(0,0,0,0.12);
+    margin-bottom: 18px;
+  }
+
+  h1.hero-title{
+    font-size: clamp(34px, 7vw, 58px);
+    color: #fff;
+    text-shadow: 0 4px 0 var(--sky-deep), 0 4px 18px rgba(0,0,0,0.12);
+    line-height: 1.05;
+  }
+  h1.hero-title .accent{
+    color: var(--sun);
+    -webkit-text-stroke: 2px var(--sky-deep);
+  }
+
+  .hero-sub{
+    margin-top: 14px;
+    font-size: 18px;
+    color: #fff;
+    font-weight: 600;
+    opacity: 0.95;
+  }
+
+  /* hills at bottom of hero */
+  .hills{
+    position:absolute;
+    bottom:-2px; left:0; width:100%;
+    height: 90px;
+    z-index:1;
+  }
+  .hill{
+    position:absolute;
+    bottom:-30px;
+    width: 60%;
+    height: 140px;
+    border-radius: 50%;
+    background: var(--grass);
+  }
+  .hill.h2{ background: var(--grass-deep); left: -10%; height:110px; opacity:0.9; }
+  .hill.h3{ left: 35%; }
+
+  /* ===== Trail / map connecting line ===== */
+  .trail-path{
+    display:block;
+    margin: -50px auto 0;
+    width: 100%;
+    max-width: 900px;
+    position: relative;
+    z-index: 3;
+  }
+
+  /* ===== Main content ===== */
+  main{
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+    position: relative;
+  }
+
+  .day-section{
+    margin-top: 64px;
+    position: relative;
+  }
+
+  .day-header{
+    display:flex;
+    align-items:center;
+    gap: 16px;
+    margin-bottom: 26px;
+  }
+
+  .day-flag{
+    flex-shrink:0;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 30px;
+    color:#fff;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.12);
+    font-family:'Baloo 2', sans-serif;
+  }
+  .day-1 .day-flag{ background: var(--poppy); }
+  .day-2 .day-flag{ background: var(--grass-deep); }
+  .day-3 .day-flag{ background: var(--lilac); }
+  .day-4 .day-flag{ background: var(--sun); }
+
+  .day-header h2{
+    font-size: clamp(24px, 4.2vw, 32px);
+    color: var(--ink);
+  }
+  .day-header .day-tag{
+    font-family:'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display:block;
+    margin-bottom: 2px;
+  }
+
+  /* timeline cards */
+  .stops{
+    position: relative;
+    padding-left: 38px;
+    border-left: 5px dashed rgba(43,43,58,0.18);
+    display:flex;
+    flex-direction:column;
+    gap: 18px;
+  }
+
+  .stop{
+    position: relative;
+    background: var(--paper-card);
+    border-radius: 18px;
+    padding: 16px 18px;
+    box-shadow: 0 3px 0 rgba(43,43,58,0.08), 0 6px 16px rgba(43,43,58,0.06);
+    display:flex;
+    gap: 14px;
+    align-items:flex-start;
+  }
+
+  .stop::before{
+    content:"";
+    position:absolute;
+    left:-44px;
+    top: 22px;
+    width: 18px;
+    height: 18px;
+    background: var(--sun);
+    border: 4px solid var(--paper);
+    border-radius:50%;
+    box-shadow: 0 0 0 2px rgba(43,43,58,0.18);
+  }
+  .day-1 .stop::before{ background: var(--poppy); }
+  .day-2 .stop::before{ background: var(--grass); }
+  .day-3 .stop::before{ background: var(--lilac); }
+  .day-4 .stop::before{ background: var(--sun); }
+
+  .stop-icon{
+    flex-shrink:0;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: #FFF1D6;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 24px;
+  }
+  .day-1 .stop-icon{ background:#f4c0b7; }
+  .day-2 .stop-icon{ background:#E4F4E2; }
+  .day-3 .stop-icon{ background:#EFE6F8; }
+  .day-4 .stop-icon{ background:#f4e995; }
+
+  .stop-time{
+    font-family:'Baloo 2', sans-serif;
+    font-size: 13px;
+    color: var(--poppy);
+    margin-bottom: 2px;
+  }
+  
+  .day-1 .stop-time{ color: var(--poppy); }
+  .day-2 .stop-time{ color: var(--grass-deep); }
+  .day-3 .stop-time{ color: var(--lilac); }
+  .day-4 .stop-time{ color: var(--sun); }
+
+  .stop-title{
+    font-family:'Baloo 2', sans-serif;
+    font-size: 18px;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+
+  .stop-desc{
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+    font-weight: 500;
+  }
+
+  /* tips card */
+  .tip-card{
+    margin-top: 20px;
+    margin-left: 38px;
+    background: #FFF1D6;
+    border-radius: 16px;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: var(--ink);
+    font-weight: 600;
+    position: relative;
+  }
+  .day-2 .tip-card{ background: #E4F4E2; }
+  .day-3 .tip-card{ background: #EFE6F8; }
+
+  .tip-card .tip-label{
+    font-family:'Baloo 2', sans-serif;
+    color: var(--poppy);
+    margin-right: 6px;
+  }
+  .day-2 .tip-card .tip-label{ color: var(--grass-deep); }
+  .day-3 .tip-card .tip-label{ color: var(--lilac); }
+
+  /* divider between days - little path dots */
+  .path-divider{
+    display:flex;
+    justify-content:center;
+    gap: 10px;
+    margin: 50px 0 0;
+  }
+  .path-divider span{
+    width: 10px; height:10px;
+    border-radius:50%;
+    background: var(--sun);
+  }
+  .path-divider span:nth-child(2){ background: var(--grass); }
+  .path-divider span:nth-child(3){ background: var(--poppy); }
+  .path-divider span:nth-child(4){ background: var(--lilac); }
+  .path-divider span:nth-child(5){ background: var(--sky); }
+
+  /* footer */
+  footer{
+    text-align:center;
+    padding: 40px 20px 60px;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+  footer .signoff{
+    font-family:'Baloo 2', sans-serif;
+    font-size: 20px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 480px){
+    .stop{ flex-direction: column; }
+    .stop-icon{ margin-bottom: 4px; }
+    .tip-card{ margin-left: 0; }
+    .stops{ padding-left: 28px; }
+    .stop::before{ left: -34px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="sky-band">
+    <div class="sun"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+
+    <div class="title-wrap">
+      <span class="eyebrow-badge">Le guide du petit explorateur</span>
+      <h1 class="hero-title">6 Jours à Londres<br><span class="accent">idées d'activités !</span></h1>
+      <p class="hero-sub">⚽️ Animaux, musées, jeux et glaces 🍦</p>
+    </div>
+
+    <div class="hills">
+      <div class="hill h2"></div>
+      <div class="hill h3"></div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- DAY 1 -->
+    <section class="day-section day-1">
+      <div class="day-header">
+        <div class="day-flag">1</div>
+        <div>
+          <span class="day-tag">Jour Un</span>
+          <h2>Dinosaures et Mares aux Canards</h2>
+        </div>
+      </div>
+
+      <div class="stops">
+        <div class="stop">
+          <div class="stop-icon">🦕</div>
+          <div>
+            <div class="stop-time">10h00</div>
+            <div class="stop-title">Natural History Museum</div>
+            <div class="stop-desc">Entrée gratuite ! Direction les squelettes de dinosaures géants et la galerie des mammifères — des yeux écarquillés garantis.</div>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="stop-icon">🥪</div>
+          <div>
+            <div class="stop-time">12h00</div>
+            <div class="stop-title">Repas café aux alentours</div>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="stop-icon">🌳</div>
+          <div>
+            <div class="stop-time">14h00</div>
+            <div class="stop-title">Balade dans le parc</div>
+            <div class="stop-desc">Lac, écureils, glaces, aire de jeux !</div>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="stop-icon">🏡</div>
+          <div>
+            <div class="stop-time">17h00</div>
+            <div class="stop-title">Retour à la maison</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-card"><span class="tip-label">Astuce !</span>Le Natural History Museum est très fréquenté le week-end — une visite en semaine est beaucoup plus calme avec un enfant.</div>
+    </section>
+
+    <div class="path-divider"><span></span><span></span><span></span><span></span><span></span></div>
+
+    <!-- DAY 2 -->
+    <section class="day-section day-2">
+      <div class="day-header">
+        <div class="day-flag">2</div>
+        <div>
+          <span class="day-tag">Jour Deux</span>
+          <h2>Musée et Palais</h2>
+        </div>
+      </div>
+
+      <div class="stops">
+        <div class="stop">
+          <div class="stop-icon">⛪️</div>
+          <div>
+            <div class="stop-time">10h00</div>
+            <div class="stop-title">Arrivée a la cathedrale</div>
+            <div class="stop-desc">Sublime cathedrale dans un quartier iconic.</div>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="stop-icon">🚎</div>
+          <div>
+            <div class="stop-time">11h00</div>
+            <div class="stop-title">London Transport Museum</div>
+            <div class="stop-desc">Musée et petit aire de jeux.</div>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="stop-icon">🌭</div>
+          <div>
+            <div class="stop-time">13h00</div>
+            <div class="stop-title">Repas dans Covent Garden</div>
+            <div class="stop-desc">Et voir les pelicans au St James Park</div>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="stop-icon">👸🏼</div>
+          <div>
+            <div class="stop-time">13h00</div>
+            <div class="stop-title">Balade jusqu'au palais Royal</div>
+            <div class="stop-desc">Et voir les pelicans au St James Park</div>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="stop-icon">⛰️</div>
+          <div>
+            <div class="stop-time">17h00</div>
+            <div class="stop-title">Retour à la maison</div>
+          </div>
+        </div>
+
+    </section>
+
+    <div class="path-divider"><span></span><span></span><span></span><span></span><span></span></div>
+
+    <!-- DAY 3 -->
+    <section class="day-section day-3">
+      <div class="day-header">
+        <div class="day-flag">3</div>
+        <div>
+          <span class="day-tag">Jour Trois</span>
+          <h2>La vie est <s>un long fleuve</s> une longue riviere tranquille</h2>
+        </div>
+      </div>
+
+      <div class="stops">
+        <div class="stop">
+          <div class="stop-icon">🏰</div>
+          <div>
+            <div class="stop-time">9h30</div>
+            <div class="stop-title">Direction Tower Hill!</div>
+            <div class="stop-desc">Traversée du pont préféré de mamie, puis Southbank walk (en passant par Borough Market)!</div>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="stop-icon">🍝</div>
+          <div>
+            <div class="stop-time">12h00</div>
+            <div class="stop-title">Petit resto au bord de la tamise</div>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="stop-icon">🍦</div>
+          <div>
+            <div class="stop-time">13h30</div>
+            <div class="stop-title">Southank walk continue</div>
+            <div class="stop-desc">La balade conitnue, une pose glace s'impose.</div>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="stop-icon">🎠</div>
+          <div>
+            <div class="stop-time">15h00</div>
+            <div class="stop-title">Aire de Jeux Westminster</div>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="stop-icon">🏡</div>
+          <div>
+            <div class="stop-time">17h00</div>
+            <div class="stop-title">Retour à la maison</div>
+            <div class="stop-desc">Un enfant heureux et fatigué — mission accomplie !</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="day-section day-4">
+      <div class="day-header">
+        <div class="day-flag">?</div>
+        <div>
+          <span class="day-tag">Les autres jours</span>
+          <h2>Farniente et balades</h2>
+        </div>
+      </div>
+       <div class="stop">
+          <div>
+            <div class="stop-title">
+              Balade dans le quartier et aire de jeux - Leyton 🍃 <br>
+              Balade au bord des canaux - Hackney 🛶 <br>
+              Centre Commercial + traversée du parc (aire de jeux) - Stratford 🛝 <br> 
+              Brunch Figo
+              Relax a l'appart 🏡
+            </div>
+          </div>
+        </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="signoff">Bonne exploration ! 🧸</div>
+  </footer>
+
+</body>
+</html>
